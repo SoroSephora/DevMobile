@@ -1,0 +1,35 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "activite1 (Flutter)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "console": "debugConsole",
+            "deviceId": "chrome"
+        },
+        {
+            "name": "activite1 (Flutter) - Profile Mode",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": ["--profile"],
+            "cwd": "${workspaceFolder}",
+            "console": "debugConsole",
+            "deviceId": "chrome"
+        },
+        {
+            "name": "activite1 (Flutter) - Release Mode",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": ["--release"],
+            "cwd": "${workspaceFolder}",
+            "console": "debugConsole",
+            "deviceId": "chrome"
+        }
+    ]
+}
