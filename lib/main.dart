@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'redacteur.dart';
 
 void main() {
   runApp(const MonAppli());
@@ -12,6 +13,9 @@ class MonAppli extends StatelessWidget {
     return MaterialApp(
       title: 'Magazine',
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
       home: const PageAccueil(),
     );
   }
@@ -33,50 +37,102 @@ class PageAccueil extends StatelessWidget {
         ),
         centerTitle: true,
         backgroundColor: const Color.fromARGB(255, 93, 132, 173),
-        leading: IconButton(
-          icon: const Icon(Icons.menu),
-          color: Colors.white,
-          onPressed: () {
+        leading: Builder(
+          builder: (context) {
+            return IconButton(
+              icon: const Icon(Icons.menu),
+              color: Colors.white,
+              onPressed: () {
+                Scaffold.of(context).openDrawer();
+              },
+            );
           },
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
             color: Colors.white,
-            onPressed: () {
-            },
+            onPressed: () {},
           ),
         ],
       ),
-      body: const SingleChildScrollView(
-        child: Column(
-          children: [
-            Image(
-              image: AssetImage('assets/images/mag.jpg'),
+
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: <Widget>[
+            const DrawerHeader(
+              decoration: BoxDecoration(
+                color: Color.fromARGB(255, 93, 132, 173),
+              ),
+              child: Text(
+                'Menu du Magazine',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                ),
+              ),
             ),
-            // Utilisation des classes modulaires
-            PartieTitre(),
-            PartieTexte(),
-            PartieIcone(),
-            PartieRubrique(),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Accueil'),
+              onTap: () {
+                Navigator.pop(context); // fermer le Drawer
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text('Rédacteurs'),
+              onTap: () {
+                print('Clic sur Rédacteurs dans le drawer');
+                Navigator.pop(context); // fermer le Drawer
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RedacteurInterface(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings),
+              title: const Text('Paramètres'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
+
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Image.asset('assets/images/mag.jpg'),
+            const PartieTitre(),
+            const PartieTexte(),
+            const PartieIcone(),
+            const PartieRubrique(),
+          ],
+        ),
+      ),
+
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              backgroundColor: Color.fromARGB(255, 93, 132, 173),
-              content: Text('Tu as cliqué dessus !'),
-              duration: Duration(milliseconds: 1500),
+          print('Clic sur le bouton Gérer les rédacteurs');
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const RedacteurInterface(),
             ),
           );
         },
         backgroundColor: const Color.fromARGB(255, 101, 148, 230),
-        child: const Text(
-          'Click',
+        label: const Text(
+          'Gérer les rédacteurs',
           style: TextStyle(color: Colors.white),
         ),
+        icon: const Icon(Icons.edit, color: Colors.white),
       ),
     );
   }
@@ -99,7 +155,7 @@ class PartieTitre extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-          SizedBox(height: 8), 
+          SizedBox(height: 8),
           Text(
             "Tout ce que vous devez savoir, en un seul endroit",
             style: TextStyle(
@@ -121,7 +177,10 @@ class PartieTexte extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       child: const Text(
-        "Magazine Infos est bien plus qu'un simple magazine d'informations. C'est votre passerelle vers le monde, une source inestimable de connaissances et d'actualités soigneusement sélectionnées pour vous éclairer sur les enjeux mondiaux, la culture, la science, la, et voir même le divertissement (le jeux).",
+        "Magazine Infos est bien plus qu'un simple magazine d'informations. "
+        "C'est votre passerelle vers le monde, une source inestimable de connaissances "
+        "et d'actualités soigneusement sélectionnées pour vous éclairer sur les enjeux "
+        "mondiaux, la culture, la science, et même le divertissement.",
         style: TextStyle(
           fontSize: 16,
           height: 1.5,
@@ -185,7 +244,7 @@ class PartieRubrique extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 20), 
+          const SizedBox(width: 20),
           Expanded(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10.0),
